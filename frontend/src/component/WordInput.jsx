@@ -55,7 +55,7 @@ export default function WordInput({ setWords }) {
 
     try {
       const response = await fetch(
-        `https://freedictionaryapi.com/api/v1/entries/en/${encodeURIComponent(inputWord)}?translations=true`
+         `/api/dictionary/${encodeURIComponent(inputWord)}?translations=true`
       );
 
       if (!response.ok) {

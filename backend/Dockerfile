@@ -1,0 +1,7 @@
+FROM python:3.13-slim
+WORKDIR /english_word
+EXPOSE 8000
+COPY requirements.txt .
+RUN python -m pip install --no-cache-dir -r requirements.txt
+COPY . .
+CMD ["sh", "-c", "python -m alembic upgrade head && python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload --reload-dir /english_word"]
