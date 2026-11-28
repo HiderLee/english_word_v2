@@ -13,14 +13,13 @@ import os
 DB_DRIVER = os.getenv("DB_DRIVER", "postgresql+asyncpg")
 DB_HOST = os.getenv("DB_HOST", "localhost")
 DB_PORT = int(os.getenv("DB_PORT", 5432))
-DB_USERNAME = os.getenv("DB_USERNAME", "Test")
-DB_NAME = os.getenv("DB_NAME", "englishword")
+DB_USERNAME = os.getenv("DB_USERNAME", "test")
+DB_NAME = os.getenv("DB_NAME", "english_word_v2")
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 DB_PASSWORD_PATH = os.getenv(
     "DB_PASSWORD_PATH",
-    str(BASE_DIR / "pw" / "db_pw.txt")
-)
+    BASE_DIR / "pw" / "db_pw.txt")
 
 DB_PASSWORD = Path(DB_PASSWORD_PATH).read_text(
     encoding="utf-8"

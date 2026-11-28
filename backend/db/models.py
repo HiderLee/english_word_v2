@@ -4,8 +4,8 @@ from datetime import date
 
 class Base(DeclarativeBase):
     pass
-class Words(Base):
-    __tablename__ = "words"
+class WordsTable(Base):
+    __tablename__ = "WordsTable"
     __table_args__ = (
         CheckConstraint("stage >= 1 AND stage <= 5", name="check_stage_range"),
     )
