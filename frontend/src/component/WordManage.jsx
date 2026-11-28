@@ -56,7 +56,7 @@ export default function WordManage({ words, setWords }) {
 
         try {
             const response = await fetch(
-                `${API_URL}/delete/word/?id=${id}`,
+                `${API_URL}/delete/word?id=${id}`,
                 {
                     method: "DELETE",
                 }

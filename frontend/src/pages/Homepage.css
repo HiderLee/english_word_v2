@@ -1,0 +1,286 @@
+
+.home {
+  min-height: 100vh;
+  background: #f7f8fc;
+  color: #20243a;
+  display: flex;
+  flex-direction: column;
+  font-family: inherit;
+}
+
+/* Header */
+
+.home-header {
+  height: 76px;
+  padding: 0 9%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eceef5;
+  background: #ffffff;
+}
+
+.home-logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: #20243a;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.logo-icon {
+  width: 37px;
+  height: 37px;
+  border-radius: 11px;
+  background: #5268e9;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+}
+
+.header-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #9ba0b2;
+  font-weight: 700;
+}
+
+/* Main */
+
+.home-main {
+  width:  min(100% - 40px, 950px);
+  margin: 0 auto;
+  flex: 1;
+  padding: 95px 0 70px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 58px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: #e9edff;
+  color: #5268e9;
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 58px);
+  line-height: 1.2;
+  letter-spacing: -2px;
+  margin: 0;
+  font-weight: 850;
+}
+
+.hero h1 span {
+  color: #5268e9;
+}
+
+.hero-description {
+  color: #858ba0;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-top: 23px;
+}
+
+/* Cards */
+
+.menu-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.menu-card {
+  min-height: 310px;
+  padding: 30px;
+  border-radius: 22px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.menu-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 40px rgba(35, 45, 100, 0.11);
+}
+
+.manage-card {
+  background: white;
+  border: 1px solid #e9ebf4;
+}
+
+.quiz-card {
+  background: #5268e9;
+  color: white;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-icon {
+  width: 57px;
+  height: 57px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+}
+
+.manage-icon {
+  background: #edf0ff;
+}
+
+.quiz-icon {
+  background: rgba(255, 255, 255, 0.17);
+}
+
+.card-arrow {
+  font-size: 24px;
+  opacity: 0.55;
+}
+
+.card-content {
+  margin-top: 27px;
+  flex: 1;
+}
+
+.card-category {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #8c94ac;
+}
+
+.quiz-card .card-category {
+  color: #d9dfff;
+}
+
+.card-content h2 {
+  font-size: 27px;
+  margin: 10px 0;
+  font-weight: 800;
+}
+
+.card-content p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #858ba0;
+  margin: 0;
+  word-break: keep-all;
+}
+
+.quiz-card .card-content p {
+  color: #e2e6ff;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #eceef5;
+  padding-top: 19px;
+  margin-top: 25px;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.quiz-card .card-bottom {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Tip */
+
+.home-tip {
+  margin-top: 32px;
+  padding: 18px 22px;
+  background: white;
+  border: 1px solid #eceef5;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #858ba0;
+  font-size: 13px;
+}
+
+.tip-icon {
+  font-size: 21px;
+}
+
+.home-tip p {
+  margin: 0;
+}
+
+.home-tip strong {
+  color: #5268e9;
+}
+
+/* Footer */
+
+.home-footer {
+  padding: 25px 9%;
+  display: flex;
+  justify-content: space-between;
+  color: #a4a9b8;
+  font-size: 11px;
+  letter-spacing: 1px;
+  border-top: 1px solid #eceef5;
+  background: white;
+}
+
+.home-footer span:first-child {
+  font-weight: 800;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .home-header {
+    padding: 0 22px;
+  }
+
+  .header-label {
+    font-size: 9px;
+  }
+
+  .home-main {
+    padding-top: 65px;
+  }
+
+  .hero {
+    margin-bottom: 38px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1.5px;
+  }
+
+  .menu-cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .menu-card {
+    min-height: 290px;
+  }
+
+  .home-footer {
+    padding: 22px;
+  }
+}
