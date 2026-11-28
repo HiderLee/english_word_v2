@@ -1,0 +1,265 @@
+
+.word-manage-panel {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 28px;
+    box-sizing: border-box;
+    color: #20243a;
+    font-family: inherit;
+}
+
+/* 헤더 */
+.word-manage-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.word-manage-header h2 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+    color: #20243a;
+}
+
+.word-manage-header span {
+    padding: 6px 13px;
+    border-radius: 20px;
+    background: #eef0ff;
+    color: #405cf5;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* 검색창 */
+.word-search {
+    width: 100%;
+    height: 48px;
+    padding: 0 17px;
+    margin-bottom: 24px;
+    box-sizing: border-box;
+
+    border: 1px solid #e5e7ef;
+    border-radius: 12px;
+    outline: none;
+
+    background: #fff;
+    color: #252a40;
+    font-size: 14px;
+
+    transition: 0.2s ease;
+}
+
+.word-search::placeholder {
+    color: #a5a9b8;
+}
+
+.word-search:focus {
+    border-color: #405cf5;
+    box-shadow: 0 0 0 3px rgba(64, 92, 245, 0.1);
+}
+
+/* 목록 */
+.word-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* 단어 카드 */
+.word-item {
+    padding: 22px;
+    border: 1px solid #eaecf2;
+    border-radius: 16px;
+    background: #fff;
+
+    box-shadow: 0 3px 12px rgba(30, 40, 80, 0.035);
+
+    transition: 0.2s ease;
+}
+
+.word-item:hover {
+    border-color: #d9defc;
+    box-shadow: 0 7px 22px rgba(30, 40, 80, 0.07);
+}
+
+/* 카드 헤더 */
+.word-item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 17px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #f0f1f5;
+}
+
+.word-item-header h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 750;
+    letter-spacing: -0.4px;
+    color: #252a40;
+}
+
+/* 삭제 버튼 */
+.word-delete {
+    padding: 7px 13px;
+    border: none;
+    border-radius: 8px;
+
+    background: #fff0f0;
+    color: #e05252;
+
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.word-delete:hover {
+    background: #ffe0e0;
+    color: #c92e2e;
+}
+
+/* 각 필드 */
+.word-field {
+    margin-bottom: 17px;
+}
+
+.word-field label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #777d91;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* 입력창 + 저장 버튼 */
+.word-edit-row {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+}
+
+.word-edit-row input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 0 12px;
+    box-sizing: border-box;
+
+    border: 1px solid #e5e7ef;
+    border-radius: 9px;
+    outline: none;
+
+    background: #fafbfe;
+    color: #30354a;
+    font-size: 13px;
+
+    transition: 0.2s ease;
+}
+
+.word-edit-row input:focus {
+    border-color: #405cf5;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(64, 92, 245, 0.08);
+}
+
+/* 저장 버튼 */
+.word-edit-row button {
+    flex-shrink: 0;
+    height: 40px;
+    padding: 0 17px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: #405cf5;
+    color: white;
+
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.word-edit-row button:hover:not(:disabled) {
+    background: #3048d8;
+    transform: translateY(-1px);
+}
+
+.word-edit-row button:disabled {
+    background: #eef0f5;
+    color: #b5b9c6;
+    cursor: not-allowed;
+}
+
+/* 하단 메타 정보 */
+.word-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding-top: 16px;
+    margin-top: 5px;
+    border-top: 1px solid #f0f1f5;
+}
+
+.word-meta span {
+    padding: 6px 10px;
+    border-radius: 7px;
+
+    background: #f5f6fa;
+    color: #777d91;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* 검색 결과 없음 */
+.word-empty {
+    padding: 55px 20px;
+    border: 1px dashed #dfe2ec;
+    border-radius: 14px;
+
+    color: #999fb0;
+    text-align: center;
+    font-size: 14px;
+    background: #fff;
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+    .word-manage-panel {
+        padding: 16px;
+    }
+
+    .word-manage-header h2 {
+        font-size: 21px;
+    }
+
+    .word-item {
+        padding: 16px;
+    }
+
+    .word-item-header h3 {
+        font-size: 18px;
+    }
+
+    .word-edit-row {
+        gap: 6px;
+    }
+
+    .word-edit-row button {
+        padding: 0 12px;
+    }
+
+    .word-meta {
+        gap: 6px;
+    }
+}
