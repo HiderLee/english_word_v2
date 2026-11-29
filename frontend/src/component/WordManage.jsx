@@ -26,6 +26,8 @@ export default function WordManage({ words, setWords }) {
                 url = `${API_URL}/update/correct_num/?id=${id}&num=${value}`;
             } else if (field === "incorrect_num") {
                 url = `${API_URL}/update/incorrect_num/?id=${id}&num=${value}`;
+            } else if (field=="stage"){
+                url = `${API_URL}/update/stage/?id=${id}&num=${value}`;
             }
 
             const response = await fetch(url, {
@@ -130,7 +132,10 @@ export default function WordManage({ words, setWords }) {
 
                             <div className="word-item-header">
                                 <h3>{word.word}</h3>
-
+                                <div className="word-meta">
+                                    <span>생성일: {word.created_day}</span>
+                                    <span>최근 복습: {word.last_reviewed}</span>
+                                 </div>
                                 <button
                                     className="word-delete"
                                     onClick={() => deleteWord(word.id)}
@@ -207,7 +212,41 @@ export default function WordManage({ words, setWords }) {
                                 </div>
                             </div>
 
-                            {/* 오답 횟수 */}
+                            {/*stage변경*/}
+                            <div className="word-field">
+                                <label>stage변경</label>
+                                <div className="word-edit-row">
+                                    <input
+                                        type="number"
+                                        min="0"
+                                        max="5"
+                                        value={
+                                            editing[`${word.id}-stage`]
+                                            ?? word.stage
+                                        }
+                                        onChange={(e) =>
+                                            handleEdit(
+                                                word.id,
+                                                "stage",
+                                                e.target.value
+                                            )
+                                        }
+                                    />
+                                    <button
+                                        onClick={() =>
+                                            handleSave(word, "stage")
+                                        }
+                                        disabled={
+                                            editing[`${word.id}-stage`]
+                                            === undefined
+                                        }
+                                    >
+                                        저장
+                                    </button>
+                                </div>
+                            </div>
+
+                             {/* 오답 횟수 */}
                             <div className="word-field">
                                 <label>오답 횟수</label>
 
@@ -241,13 +280,6 @@ export default function WordManage({ words, setWords }) {
                                     </button>
                                 </div>
                             </div>
-
-                            <div className="word-meta">
-                                <span>단계: {word.stage}</span>
-                                <span>생성일: {word.created_day}</span>
-                                <span>최근 복습: {word.last_reviewed}</span>
-                            </div>
-
                         </div>
                     ))
                 )}

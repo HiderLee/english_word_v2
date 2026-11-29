@@ -45,6 +45,12 @@ async def updateIncorrectNum_DB(session:AsyncSession, word_id:int, num:int):
     await session.refresh(word)
     return WordDB.model_validate(word)
 
+async def updateStage_DB(session:AsyncSession, word_id:int, stage_num:int):
+    word = await session.get(WordsTable, word_id)
+    word.stage = stage_num
+    await session.commit()
+    await session.refresh(word)
+    return WordDB.model_validate(word)
 
 async def getQuizDB(session:AsyncSession):
     review_days = case(
