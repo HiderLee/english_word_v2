@@ -1,7 +1,8 @@
 from db import AsyncSession
 from db.models import WordsTable
-from schemas import WordFront, WordDB
-from sqlalchemy import select, delete
+from schemas import WordFront, WordDB, WordQuiz
+from sqlalchemy import select, delete, or_, case, func
+from datetime import date, timedelta
 
 
 async def uploadWord_DB(session:AsyncSession, word:WordFront) -> WordDB:
@@ -43,3 +44,50 @@ async def updateIncorrectNum_DB(session:AsyncSession, word_id:int, num:int):
     await session.commit()
     await session.refresh(word)
     return WordDB.model_validate(word)
+
+
+async def getQuizDB(session:AsyncSession):
+    review_days = case(
+        (WordsTable.stage == 1, 0),
+        (WordsTable.stage == 2, 3),
+        (WordsTable.stage == 3, 10),
+        (WordsTable.stage == 4, 17),
+        (WordsTable.stage == 5, 30),
+        else_=999999
+    )
+    stmt = select(WordsTable).where(
+        WordsTable.last_reviewed + review_days <= date.today()
+    )
+    result_stmt = await session.execute(stmt)
+    result_list = result_stmt.scalars().all()
+    stages_dict = {f"stage_{i}":[] for i in range(1,6)}
+    for coloumn in result_list:
+        stages_dict[f"stage_{coloumn.stage}"].append(WordQuiz.model_validate(coloumn))
+        
+    stmt_count = (
+        select(
+            WordsTable.stage,
+            func.count(WordsTable.id)
+        )
+        .group_by(WordsTable.stage)
+    )
+    count_result = await session.execute(stmt_count)
+    counts_dict = {f"total_stage_{i}": 0 for i in range(1, 6)}
+    for stage, count in count_result.all():
+        counts_dict[f"total_stage_{stage}"] = count
+    return {**counts_dict, **stages_dict}
+
+async def updateQuizResult_DB(session:AsyncSession, word_id:int, iscorrect:int):
+    word = await session.get(WordsTable, word_id)
+    if iscorrect:
+        word.correct_num += 1
+        if word.stage != 5:
+            word.stage += 1
+    else:
+        word.incorrect_num += 1
+        if word.stage !=1:
+            word.stage -=1
+    word.last_reviewed = date.today()
+    await session.commit()
+    await session.refresh(word)
+    return word

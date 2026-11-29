@@ -6,11 +6,14 @@ class WordFront(BaseModel):
     word:str
     meaning:str
 
+class WordQuiz(WordFront):
+    model_config = ConfigDict(from_attributes=True)
+    id :int
 
-class WordDB(WordFront):
+class WordDB(WordQuiz):
     model_config = ConfigDict(from_attributes=True)
 
-    id :int
+    
     last_reviewed: date
     created_day: date
     correct_num: int

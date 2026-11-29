@@ -1,0 +1,49 @@
+
+.quiz-complete {
+  width: min(550px, 92%);
+  margin: 100px auto;
+  padding: 55px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.06);
+  text-align: center;
+}
+
+.complete-icon {
+  margin-bottom: 25px;
+  font-size: 65px;
+}
+
+.quiz-complete h1 {
+  margin: 15px 0 8px;
+  color: #252a3d;
+  font-size: 32px;
+}
+
+.quiz-complete p {
+  margin-bottom: 35px;
+  color: #9298a8;
+}
+
+.quiz-complete button {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 12px;
+  background: #405cf5;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quiz-complete button:hover {
+  background: #3048d8;
+}
+
+.quiz-complete button span {
+  margin-left: 10px;
+}

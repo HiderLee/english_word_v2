@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import WordManage from "../component/WordManage";
 import WordInput from "../component/wordInput";
+import Navbar from "../component/Navbar";
 
 function WordManagePage() {
     const [words, setWords] = useState([]);
@@ -31,13 +32,16 @@ function WordManagePage() {
     }, []);
 
     return (
-        <div className="word-manage-page">
-            <WordInput setWords={setWords} />
+        <div>
+            <Navbar></Navbar>
+            <div className="word-manage-page">
+                <WordInput setWords={setWords} />
 
-            <WordManage
-                words={words}
-                setWords={setWords}
-            />
+                <WordManage
+                    words={words}
+                    setWords={setWords}
+                />
+            </div>
         </div>
     );
 }

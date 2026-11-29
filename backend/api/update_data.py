@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, Query
 from db import AsyncSession, get_db
-from db.command import updateMeaning_DB, updateCorrectNum_DB, updateIncorrectNum_DB
+from db.command import updateMeaning_DB, updateCorrectNum_DB, updateIncorrectNum_DB, updateQuizResult_DB
 from typing import Annotated
 
 
@@ -22,3 +22,8 @@ async def updateCorrectNum(session:Annotated[AsyncSession, Depends(get_db)],
 async def updateIncorrectNum(session:Annotated[AsyncSession, Depends(get_db)],
     id:Annotated[int, Query()], num:Annotated[int, Query()]):
     return await updateIncorrectNum_DB(session=session, word_id=id, num=num)
+
+@router.put("/QuizResult/")
+async def updateQuizResult(session:Annotated[AsyncSession, Depends(get_db)], 
+    id:Annotated[int, Query()], iscorrect:Annotated[bool, Query()]):
+    return await updateQuizResult_DB(session=session, word_id=id, iscorrect=iscorrect)
