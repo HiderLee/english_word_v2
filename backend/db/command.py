@@ -53,14 +53,25 @@ async def updateStage_DB(session:AsyncSession, word_id:int, stage_num:int):
     return WordDB.model_validate(word)
 
 async def getQuizDB(session:AsyncSession):
-    review_days = case(
-        (WordsTable.stage == 1, 0),
+    """    review_days = case(
+        (WordsTable.stage == 1, 1),
         (WordsTable.stage == 2, 3),
         (WordsTable.stage == 3, 8),
         (WordsTable.stage == 4, 15),
         (WordsTable.stage == 5, 30),
         else_=999999
+    )"""
+    
+    review_days = case(
+        (WordsTable.stage == 1, 0),
+        (WordsTable.stage == 2, 0),
+        (WordsTable.stage == 3, 0),
+        (WordsTable.stage == 4, 0),
+        (WordsTable.stage == 5, 0),
+        else_=999999
     )
+    
+
     stmt = select(WordsTable).where(
         WordsTable.last_reviewed + review_days <= date.today()
     )
@@ -92,7 +103,11 @@ async def updateQuizResult_DB(session:AsyncSession, word_id:int, iscorrect:int):
     else:
         word.incorrect_num += 1
         if word.stage !=1:
-            word.stage -=1
+            if word.stage == 5:
+                word.stage = 2
+            else:
+                word.stage -=1
+        
     word.last_reviewed = date.today()
     await session.commit()
     await session.refresh(word)
