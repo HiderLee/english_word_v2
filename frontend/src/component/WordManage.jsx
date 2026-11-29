@@ -135,6 +135,15 @@ export default function WordManage({ words, setWords }) {
                                 <div className="word-meta">
                                     <span>생성일: {word.created_day}</span>
                                     <span>최근 복습: {word.last_reviewed}</span>
+                                    <span>
+                                        정답률: { word.correct_num+word.incorrect_num == 0
+                                        ?
+                                        "측정불가"
+                                        :
+                                        `${word.correct_num * 100 / (word.correct_num + word.incorrect_num)}%`
+                                        }
+
+                                    </span>
                                  </div>
                                 <button
                                     className="word-delete"

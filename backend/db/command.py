@@ -56,8 +56,8 @@ async def getQuizDB(session:AsyncSession):
     review_days = case(
         (WordsTable.stage == 1, 0),
         (WordsTable.stage == 2, 3),
-        (WordsTable.stage == 3, 10),
-        (WordsTable.stage == 4, 17),
+        (WordsTable.stage == 3, 8),
+        (WordsTable.stage == 4, 15),
         (WordsTable.stage == 5, 30),
         else_=999999
     )

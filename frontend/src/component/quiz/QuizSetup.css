@@ -153,3 +153,13 @@
     font-size: 25px;
   }
 }
+
+
+.quiz-answer-button.skip {
+  background: #64748b;
+  color: white;
+}
+
+.quiz-answer-button.skip:hover {
+  background: #475569;
+}

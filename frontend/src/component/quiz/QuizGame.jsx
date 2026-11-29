@@ -76,7 +76,19 @@ export default function QuizGame({ questions, onFinish }) {
       setSubmitting(false);
     }
   };
+  //넘어가기
+  const handleSkip = () => {
+    if (submitting || !revealed || !question) return;
 
+    if (currentIndex + 1 >= questions.length) {
+      onFinish();
+      return;
+    }
+
+    setCurrentIndex((prev) => prev + 1);
+    setRevealed(false);
+    setError("");
+  };
   if (!question) return null;
 
   // 문제와 정답 방향 결정
@@ -154,7 +166,13 @@ export default function QuizGame({ questions, onFinish }) {
             <span>O</span>
             정답
           </button>
-
+          <button
+            className="quiz-answer-button skip"
+            onClick={handleSkip}
+            disabled={submitting}
+          >
+            건너뛰기 →
+          </button>
           <button
             className="quiz-answer-button incorrect"
             onClick={() => handleAnswer(false)}
